@@ -1,0 +1,79 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  background: linear-gradient(135deg, #ffe4ec, #fff5f8);
+  font-family: Georgia, "Times New Roman", serif;
+  padding: 16px;
+}
+
+.coracao {
+  position: relative;
+  width: min(80vw, 340px);
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: transform 0.2s;
+  animation: pulsar 1.6s ease-in-out infinite;
+}
+
+.coracao:hover { transform: scale(1.05); }
+
+.coracao svg {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 10px 20px rgba(200, 30, 80, 0.3));
+}
+
+.nomes {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 12%;
+  color: #fff;
+  font-size: clamp(1.4rem, 6vw, 2.2rem);
+  font-weight: bold;
+  letter-spacing: 3px;
+  line-height: 1.3;
+}
+
+.nomes .e { font-size: 0.7em; font-style: italic; }
+
+.save-the-date {
+  text-align: center;
+  color: #c2185b;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s, transform 0.8s;
+  visibility: hidden;
+}
+
+.save-the-date.visivel {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.save-the-date h2 {
+  font-size: clamp(1.8rem, 8vw, 3rem);
+  letter-spacing: 6px;
+}
+
+.save-the-date p {
+  font-size: clamp(1.4rem, 6vw, 2.2rem);
+  margin-top: 10px;
+  letter-spacing: 4px;
+}
+
+@keyframes pulsar {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.04; }
+}
